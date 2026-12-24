@@ -1,7 +1,12 @@
 {
- "latest": "2026-10-25",
+ "latest": "2026-12-24",
  "latestUrl": "latest.json",
  "archive": [
+  {
+   "date": "2026-12-24",
+   "url": "archive/2026-12-24.json",
+   "changes": "changes/2026-12-24.md"
+  },
   {
    "date": "2026-10-25",
    "url": "archive/2026-10-25.json",

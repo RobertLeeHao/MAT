@@ -9,6 +9,7 @@ Exit code 1 means a gate failed: the table is not published, and the reason is
 at the top of the changes file.
 """
 import argparse, datetime, json, sys
+from build import TASK_PROFILES
 
 STALE_DAYS = 21
 REQUIRED = ["aa", "arena_overall"]
@@ -28,6 +29,17 @@ def load(p):
 def gates(new, src):
     errs = []
     today = datetime.date.fromisoformat(new["fetched"])
+    if not src["status"].get("aa", {}).get("ok") or src["fetched"] != new["fetched"]:
+        errs.append("主数据源无有效更新，保留上次榜单")
+    if {b["category"] for b in new["boards"]} != set(CATS):
+        errs.append("缺少大类榜单")
+    expected = {p["id"]: p["board"] for p in TASK_PROFILES}
+    profiles = new.get("taskProfiles") or []
+    if len(profiles) != len(expected) or {p["id"]: p["board"] for p in profiles} != expected:
+        errs.append("细分榜单不全或分类不匹配")
+    for profile in profiles:
+        if not profile["availableSources"] or not any(r.get("sig") and not r.get("why") for r in profile["rows"]):
+            errs.append(f'{profile["id"]} 缺少有效评测数据')
     for k in REQUIRED:
         s = src["status"].get(k, {})
         if not s.get("ok"):
@@ -77,6 +89,7 @@ def main():
         L += ["✅ 已发布为 `latest.json`。" + ("" if old else "（第一期，没有上周可比。）"), ""]
 
     # sources
+    L += [f'共 {len(new["models"])} 个模型、{len(new["boards"])} 个大类、{len(new.get("taskProfiles", []))} 个细分榜。通过率、耗时和费用为估算。', ""]
     L += ["## 数据源", "", "| 数据源 | 状态 | 数据日期 | 对上的模型 |", "|---|---|---|---|"]
     for k, s in src["status"].items():
         st = "✅" if s.get("ok") else (f"⚠️ 沿用 {s['staleSince']} 的数据" if s.get("staleSince") else "❌ 失败")

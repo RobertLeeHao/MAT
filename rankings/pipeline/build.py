@@ -36,6 +36,81 @@ DEFAULT_OVERHEAD_S = 1.0
 REVIEW_OUT = 600
 CATEGORIES = ["agents", "search", "reasoning", "writing", "factuality", "coding", "instructionFollowing", "vision"]
 
+# Fine-grained task profiles. These are routing views over the public
+# benchmarks above, not a second hand-written model ranking. A profile keeps
+# the evidence it uses so the app can explain why a model was selected and can
+# fall back to the parent board when a source has no coverage.
+TASK_PROFILES = [
+    dict(id="chat_general", board="writing", kind="answer", title="General chat", titleZh="通用对话",
+         description="A useful answer with a natural voice and clear instructions.",
+         sources=[("arena_overall", .35), ("arena_chinese", .25), ("arena_instruction_following", .20), ("eqbench_creative_writing", .20)]),
+    dict(id="fact_qa", board="factuality", kind="answer", title="Factual Q&A", titleZh="事实问答",
+         description="Answer a concrete question while avoiding unsupported facts.",
+         sources=[("aa_omniscience", .70), ("arena_overall", .15), ("aa_lcr", .15)]),
+    dict(id="web_retrieval", board="search", kind="find", title="Web research", titleZh="网页检索",
+         description="Find current information and cite sources.",
+         sources=[("arena_search", .35), ("aa_lcr", .25), ("aa_omniscience", .20), ("arena_agent", .20)]),
+    dict(id="long_context_research", board="search", kind="find", title="Long-context research", titleZh="长文研究",
+         description="Read many pages or a long document and synthesize evidence.",
+         sources=[("aa_lcr", .35), ("arena_search", .20), ("arena_agent", .20), ("aa_omniscience", .15), ("aa_gdpval", .10)]),
+    dict(id="multi_source_research", board="search", kind="find", title="Multi-source research", titleZh="多来源研究",
+         description="Search several angles, cross-check sources and assemble a complete answer.",
+         sources=[("arena_search", .25), ("aa_lcr", .25), ("arena_agent", .20), ("aa_gdpval", .15), ("aa_omniscience", .15)]),
+    dict(id="comparison_recommendation", board="reasoning", kind="think", title="Comparison and recommendation", titleZh="比较与推荐",
+         description="Compare options, weigh trade-offs and make a reasoned recommendation.",
+         sources=[("arena_math", .20), ("aa_hle", .20), ("aa_omniscience", .20), ("arena_instruction_following", .15), ("arena_overall", .25)]),
+    dict(id="math_reasoning", board="reasoning", kind="think", title="Math reasoning", titleZh="数学推理",
+         description="Solve equations, proofs, probability and quantitative problems.",
+         sources=[("arena_math", .40), ("vals_proofbench", .30), ("aa_hle", .20), ("scale_hle_diamond", .10)]),
+    dict(id="science_reasoning", board="reasoning", kind="think", title="Science reasoning", titleZh="科学推理",
+         description="Reason over scientific evidence, mechanisms and causal claims.",
+         sources=[("aa_hle", .35), ("scale_hle_diamond", .20), ("arena_math", .25), ("vals_proofbench", .20)]),
+    dict(id="coding_software", board="coding", kind="make", title="Software coding", titleZh="软件编程",
+         description="Implement or change software in a repository.",
+         sources=[("arena_coding", .25), ("vals_swebench", .25), ("vals_terminal_bench_4", .20), ("aa_terminal_bench_40", .15), ("vals_terminal_bench_2_1", .15)]),
+    dict(id="coding_web", board="coding", kind="make", title="Web coding", titleZh="网页开发",
+         description="Build or edit HTML, CSS, JavaScript and web applications.",
+         sources=[("arena_webdev", .30), ("arena_coding", .20), ("vals_terminal_bench_4", .20), ("vals_swebench", .15), ("vals_terminal_bench_2_1", .15)]),
+    dict(id="code_debugging", board="coding", kind="make", title="Code debugging", titleZh="代码调试",
+         description="Find regressions, diagnose failures and repair an existing repository.",
+         sources=[("vals_swebench", .30), ("vals_terminal_bench_4", .25), ("aa_terminal_bench_40", .20), ("arena_coding", .15), ("vals_terminal_bench_2_1", .10)]),
+    dict(id="writing_longform", board="writing", kind="make", title="Long-form writing", titleZh="长文写作",
+         description="Write a coherent article, report, story or proposal.",
+         sources=[("arena_creative_writing", .55), ("eqbench_creative_writing", .25), ("arena_overall", .20)]),
+    dict(id="writing_editing", board="instructionFollowing", kind="make", title="Editing and rewriting", titleZh="编辑改写",
+         description="Rewrite, proofread, summarize or preserve a requested format.",
+         sources=[("arena_instruction_following", .45), ("arena_overall", .25), ("arena_chinese", .15), ("aa_lcr", .15)]),
+    dict(id="translation", board="writing", kind="make", title="Translation", titleZh="翻译",
+         description="Translate while preserving meaning, tone and formatting.",
+         sources=[("arena_chinese", .40), ("arena_instruction_following", .30), ("arena_overall", .20), ("eqbench_creative_writing", .10)]),
+    dict(id="chinese_dialogue", board="writing", kind="answer", title="Chinese dialogue", titleZh="中文对话",
+         description="Answer in natural Chinese with context-sensitive tone.",
+         sources=[("arena_chinese", .50), ("arena_instruction_following", .20), ("arena_overall", .20), ("eqbench_creative_writing", .10)]),
+    dict(id="structured_extraction", board="instructionFollowing", kind="crunch", title="Structured extraction", titleZh="结构化抽取",
+         description="Extract fields, classify records and return a schema exactly.",
+         sources=[("arena_instruction_following", .45), ("aa_lcr", .25), ("arena_overall", .20), ("aa_omniscience", .10)]),
+    dict(id="data_extraction", board="instructionFollowing", kind="crunch", title="Data extraction", titleZh="数据抽取",
+         description="Turn tables, files or repeated records into clean structured data.",
+         sources=[("arena_instruction_following", .40), ("aa_lcr", .25), ("arena_overall", .20), ("aa_omniscience", .15)]),
+    dict(id="data_analysis", board="reasoning", kind="crunch", title="Data analysis", titleZh="数据分析",
+         description="Analyze tables, compute results and explain decisions from data.",
+         sources=[("arena_math", .35), ("arena_instruction_following", .20), ("aa_lcr", .20), ("aa_hle", .15), ("arena_overall", .10)]),
+    dict(id="document_understanding", board="vision", kind="find", title="Document understanding", titleZh="文档理解",
+         description="Read scans, PDFs, forms, tables and document layouts.",
+         sources=[("arena_document", .40), ("arena_vision", .30), ("vals_mmmu", .15), ("aa_mmmu", .15)]),
+    dict(id="vision_qa", board="vision", kind="find", title="Image Q&A", titleZh="图片问答",
+         description="Answer questions about photos, screenshots, diagrams and charts.",
+         sources=[("arena_vision", .50), ("vals_mmmu", .20), ("aa_mmmu", .20), ("arena_document", .10)]),
+    dict(id="agent_tool_use", board="agents", kind="operate", title="Tool use", titleZh="工具操作",
+         description="Operate apps, files, terminals and connected services step by step.",
+         sources=[("aa_gdpval", .35), ("vals_index", .25), ("arena_agent", .20), ("vals_terminal_bench_4", .20)]),
+    dict(id="image_generation", board="imageGeneration", kind="draw", title="Image generation", titleZh="图片生成",
+         description="Create an image from a text brief.", sources=[("arena_text_to_image", .60), ("arena_image_edit", .40)]),
+    dict(id="image_edit", board="imageGeneration", kind="draw", title="Image editing", titleZh="图片编辑",
+         description="Edit or transform an existing image.",
+         sources=[("arena_image_edit", .70), ("arena_text_to_image", .30)]),
+]
+
 # Which sources make up each kind of work, and how much each counts.
 # aa_* come from the Artificial Analysis row for the model's anchor effort.
 SOURCES = {
@@ -104,6 +179,8 @@ def sigmoid(x):
 
 
 def build(reg, src, include_local=False):
+    if not src.get("status", {}).get("aa", {}).get("ok"):
+        raise ValueError("Artificial Analysis fetch failed. Keeping the previous ranking.")
     models = {m["id"]: dict(m) for m in reg["models"]}
     fails_plan = set(reg.get("failsPlanChecks", []))
     notes = []
@@ -120,7 +197,7 @@ def build(reg, src, include_local=False):
             m["pin"], m["pout"], price_src[mid] = pr["pin"], pr["pout"], "artificialanalysis.ai"
             if pr.get("pcache") is not None:
                 m["pcache"] = pr["pcache"]
-            if orr and orr["pout"] and abs(orr["pout"] - pr["pout"]) / pr["pout"] > 0.25:
+            if orr and orr["pout"] and pr["pout"] and abs(orr["pout"] - pr["pout"]) / pr["pout"] > 0.25:
                 notes.append(f"{m['name']}: OpenRouter's cheapest route charges ${orr['pin']:.2f}/${orr['pout']:.2f}, list price ${pr['pin']:g}/${pr['pout']:g}")
         elif m.get("priceOverride"):
             o = m["priceOverride"]
@@ -149,9 +226,16 @@ def build(reg, src, include_local=False):
             t = think_from_e2e(v)
             if t and v["cpt"] and pout:
                 ratios.append(t / (v["cpt"] / pout * 1e6))
-    k_think = st.median(ratios) if ratios else 0.05
+    # Last observed median before AA retired the end-to-end field.
+    k_think = st.median(ratios) if ratios else 0.0131
+    if not ratios:
+        notes.append("Reasoning tokens, latency and cost are estimates using the 2026-10-24 median conversion factor.")
 
     all_tps = [v["tps"] for vs in variants.values() for v in vs if v["tps"]]
+    if not all_tps or min(all_tps) <= 0:
+        raise ValueError("No usable positive generation speed data. Keeping the previous ranking.")
+    if not any(v["ii"] is not None for vs in variants.values() for v in vs):
+        raise ValueError("No matched Intelligence Index scores. Check the model registry.")
     for mid, vs in variants.items():
         pout = models[mid].get("pout") or 0
         fam = [v["tps"] for v in vs if v["tps"]]
@@ -264,7 +348,8 @@ def build(reg, src, include_local=False):
 
     def can_do(cat, mid):
         m = models[mid]
-        return not m.get("image") and not (cat == "vision" and not m.get("reads"))
+        priced = m.get("local") or (m.get("pin") is not None and m.get("pout") is not None)
+        return priced and not m.get("image") and not (cat == "vision" and not m.get("reads"))
 
     def p_pass(th, b):
         return sigmoid((th - b) / SLOPE)
@@ -302,7 +387,8 @@ def build(reg, src, include_local=False):
             for v in variants[mid]:
                 th = vtheta(cat, mid, v); c, t = seat(cat, mid, v)
                 vs.append(dict(effort=v["effort"], score=round(th, 1), p={T["id"]: round(p_pass(th, T["b"]), 3) for T in TIERS},
-                               c=round(c, 5), t=round(t, 1), est=bool(v.get("thinkEst") or v.get("tpsEst"))))
+                               c=round(c, 5), t=round(t, 1), est=bool(v.get("est")),
+                               costEstimated=bool(v.get("thinkEst") or v.get("tpsEst"))))
             rows.append(dict(m=mid, score=round(theta[cat][mid], 1), coverage=coverage[cat][mid], sig=signals[cat][mid],
                              est=coverage[cat][mid] < 0.3, why=("failsPlanChecks" if cat == "agents" and mid in fails_plan else None),
                              variants=vs))
@@ -392,8 +478,112 @@ def build(reg, src, include_local=False):
         d["priceSource"] = price_src.get(mid)
         out_models.append(d)
 
+    # ── fine-grained task profiles
+    # Keep the profile rows alongside the broad boards. The app can select a
+    # profile from the planner's task type, then use the same model ids and
+    # prices as the normal board route. Scores are recomputed from the public
+    # source weights above, with the same general-index fallback and uncertainty
+    # penalty used by the broad boards.
+    eq_cache = {key: equate(key) for key in scores}
+
+    def profile_rows(profile):
+        board = profile["board"]
+        if board == "imageGeneration":
+            z = {}
+            used = []
+            for source, weight in profile["sources"]:
+                xs = {m: scores.get(source, {}).get(m) for m in models
+                      if models[m].get("image") and scores.get(source, {}).get(m) is not None}
+                if len(xs) < 3:
+                    continue
+                mu, sd = st.mean(xs.values()), st.pstdev(xs.values())
+                if sd == 0:
+                    continue
+                used.append(source)
+                for m, value in xs.items():
+                    z.setdefault(m, []).append((weight, (value - mu) / sd))
+            rows = []
+            for m, values in z.items():
+                score = sum(w * v for w, v in values) / sum(w for w, _ in values)
+                ppi = models[m].get("perImage")
+                sec = models[m].get("secondsPerImage")
+                rows.append(dict(m=m, score=round(score, 2), coverage=round(sum(w for w, _ in values) / max(0.001, sum(w for _, w in profile["sources"])), 2),
+                                 sig=[f"{LABEL[s]} {scores[s][m]:.0f}" for s, _ in profile["sources"] if m in scores.get(s, {})],
+                                 est=len(used) < len(profile["sources"]),
+                                 why=None,
+                                 p={t: round(sigmoid((score - b) / IMG_SLOPE), 3) for t, b in IMG_B.items()},
+                                 c=ppi, t=sec))
+            return sorted(rows, key=lambda r: (-r["score"], r["m"]))
+        srcs = [(s, w) for s, w in profile["sources"] if eq_cache.get(s)]
+        own_w = sum(w for s, w in srcs if s not in PROXY) or sum(w for _, w in srcs) or 1.0
+        sigma = spread.get(board, 0.0)
+        rows = []
+        for mid, model in models.items():
+            if not can_do(board, mid):
+                continue
+            num = den = own = 0.0
+            sig = []
+            for source, weight in srcs:
+                value = eq_cache[source].get(mid)
+                if value is None:
+                    continue
+                num += weight * value
+                den += weight
+                if source not in PROXY:
+                    own += weight
+                raw = scores.get(source, {}).get(mid)
+                if raw is not None:
+                    label = LABEL.get(source, source)
+                    sig.append(f"{label} {raw:.3g}" if isinstance(raw, float) and abs(raw) < 10
+                               else f"{label} {raw:.0f}")
+            if mid in general:
+                num += W_GENERAL * general[mid]
+                den += W_GENERAL
+            if den == 0:
+                continue
+            coverage = own / own_w
+            base = num / den - UNCERT_K * (1 - coverage) * sigma
+            profile_variants = []
+            anchor_row = anchor(mid)
+            for v in variants[mid]:
+                delta = 0.0
+                if anchor_row and v.get("ii") is not None and anchor_row.get("ii") is not None:
+                    delta = EFFORT_SENS.get(board, 1.0) * (v["ii"] - anchor_row["ii"])
+                th = base + delta
+                c, t = seat(board, mid, v)
+                profile_variants.append(dict(
+                    effort=v["effort"], score=round(th, 1),
+                    p={T["id"]: round(p_pass(th, T["b"]), 3) for T in TIERS},
+                    c=round(c, 5), t=round(t, 1),
+                    est=bool(v.get("est")), costEstimated=bool(v.get("thinkEst") or v.get("tpsEst"))))
+            rows.append(dict(m=mid, score=round(base, 1), coverage=round(coverage, 2), sig=sig,
+                             est=coverage < 0.3,
+                             why=("failsPlanChecks" if board == "agents" and mid in fails_plan else None),
+                             variants=profile_variants))
+        return sorted(rows, key=lambda r: (-r["score"], r["m"]))
+
+    task_profiles = []
+    for profile in TASK_PROFILES:
+        def source_available(source):
+            if profile["board"] == "imageGeneration":
+                # Image benchmarks are normalized in image_profile_rows and
+                # do not enter the text-model equate cache.
+                return sum(1 for mid in img if scores.get(source, {}).get(mid) is not None) >= 3
+            return bool(eq_cache.get(source))
+
+        available = [s for s, _ in profile["sources"] if source_available(s)]
+        task_profiles.append(dict(
+            sourceKind="public_benchmarks", updated=src["fetched"],
+            id=profile["id"], board=profile["board"], kind=profile["kind"],
+            title=profile.get("title"), titleZh=profile.get("titleZh"),
+            description=profile.get("description"), capabilities=profile.get("capabilities", []),
+            availableSources=available,
+            missingSources=[s for s, _ in profile["sources"] if s not in available],
+            sources=[dict(id=s, weight=w, label=LABEL.get(s, s)) for s, w in profile["sources"]],
+            rows=profile_rows(profile)))
+
     return dict(
-        version=2, fetched=src["fetched"],
+        version=2, revision=1, fetched=src["fetched"], sourceKind="public_benchmarks",
         sources={k: {kk: s.get(kk) for kk in ["ok", "url", "updated", "staleSince", "subset", "category", "matched"] if s.get(kk) is not None}
                  for k, s in src["status"].items()},
         attribution=["Arena leaderboard data (lmarena-ai/leaderboard-dataset), CC BY 4.0",
@@ -403,7 +593,7 @@ def build(reg, src, include_local=False):
                     thinkMult=THINK_MULT, effortSens=EFFORT_SENS, sources={k: v for k, v in sources.items()},
                     measured=dict(weight=MEASURED_W, minModels=MEASURED_MIN_MODELS, minTasks=MEASURED_MIN_N, used=measured_used),
                     kThink=round(k_think, 4), imageSources=IMG_SRC, imageB=IMG_B, imageSlope=IMG_SLOPE),
-        notes=notes, models=out_models, boards=boards)
+        notes=notes, models=out_models, boards=boards, taskProfiles=task_profiles)
 
 
 def main():
@@ -413,9 +603,12 @@ def main():
     ap.add_argument("--include-local", action="store_true")
     a = ap.parse_args()
     reg = json.load(open(os.path.join(HERE, "registry.json")))
-    res = build(reg, json.load(open(a.sources)), include_local=a.include_local)
+    try:
+        res = build(reg, json.load(open(a.sources)), include_local=a.include_local)
+    except ValueError as exc:
+        ap.error(str(exc))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    json.dump(res, open(a.out, "w"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(res, open(a.out, "w"), ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     print("built", len(res["models"]), "models,", sum(len(b["rows"]) for b in res["boards"]), "rows")
 
 

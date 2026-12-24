@@ -25,11 +25,17 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r rankings/pipeline/requirements.txt
+      - run: python -m unittest discover -s rankings/pipeline
       - id: run
         run: sh rankings/pipeline/run.sh
       - name: Summary
         if: always()
-        run: cat rankings/v2/changes/$(date -u +%F).md >> "$GITHUB_STEP_SUMMARY" || true
+        run: |
+          cat rankings/v2/changes/$(date -u +%F).md >> "$GITHUB_STEP_SUMMARY" || true
+          if [ "${{ steps.run.outputs.published }}" != "true" ]; then
+            echo "::error::No new ranking was published. Check the source and coverage report."
+            exit 1
+          fi
       - name: Commit
         if: always()
         run: |
@@ -41,7 +47,7 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
       - name: Publish with the website
-        if: steps.run.outputs.published == 'true' || steps.run.outputs.local == 'true'
+        if: always() && (steps.run.outputs.published == 'true' || steps.run.outputs.local == 'true')
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run Website -R "$GITHUB_REPOSITORY"

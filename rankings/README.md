@@ -73,6 +73,22 @@ MAT runs a comparison test: the same tasks answered by single models working alo
 
 It counts as one more source (`MEASURED_W` = 0.25) only where at least `MEASURED_MIN_MODELS` = 4 models were measured on `MEASURED_MIN_N` = 3 tasks or more; until then it is listed in `notes` and changes nothing. Only models MAT already pays for take part, so it is a check on the public sources, not a full ranking. The judges' self-preference (each favours its own family by 0.2–0.6) is averaged out by using judges from both families on every answer. `method.measured.used` lists where it counted.
 
+## Fine-grained task profiles
+
+The v2 table also carries `taskProfiles`. A profile is a routing view over the
+public sources, with a parent board, task kind, required capabilities and its
+source weights. It does not invent a new model score. Its rows use the same
+lower-confidence-bound calculation as the parent boards, so the app can route a
+specific task while showing the evidence behind the choice.
+
+The initial profiles cover general chat, factual questions, web retrieval,
+long-context and multi-source research, comparison and recommendations, maths,
+science reasoning, software and web coding, code debugging, creative writing,
+Chinese dialogue, translation, editing and summarisation, structured and data
+extraction, document understanding, image Q&A, tool use, and image generation
+and editing. A profile with thin source coverage is marked `est` and falls
+back to its parent board.
+
 ## Checks before publishing
 
 - Artificial Analysis and Arena's text board must have been read within the last 21 days. Last week's numbers count as read on the day they were fetched.

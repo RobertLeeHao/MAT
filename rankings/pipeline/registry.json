@@ -1236,6 +1236,705 @@
     ],
     "openrouter": "stepfun/step-5-preview"
    }
+  },
+  {
+   "id": "qwen4-35b-a3b",
+   "name": "Qwen4 35B A3B",
+   "maker": "Alibaba",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "qwen4-35b-a3b"
+   ],
+   "aliases": {
+    "aa": [
+     "qwen4-35b-a3b"
+    ],
+    "arena": [
+     "qwen4-35b-a3b",
+     "qwen4-35b-a3b-max",
+     "qwen4-35b-a3b-high",
+     "qwen4-35b-a3b-xhigh",
+     "qwen4-35b-a3b-medium"
+    ],
+    "vals": [
+     "qwen/qwen4-35b-a3b"
+    ],
+    "scale": [
+     "qwen4-35b-a3b"
+    ],
+    "eqbench": [
+     "qwen4-35b-a3b"
+    ],
+    "openrouter": "qwen/qwen4-35b-a3b"
+   }
+  },
+  {
+   "id": "qwen4-max",
+   "name": "Qwen4 Max",
+   "maker": "Alibaba",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "qwen4-max"
+   ],
+   "aliases": {
+    "aa": [
+     "qwen4-max"
+    ],
+    "arena": [
+     "qwen4-max",
+     "qwen4-max-max",
+     "qwen4-max-high",
+     "qwen4-max-xhigh",
+     "qwen4-max-medium"
+    ],
+    "vals": [
+     "qwen/qwen4-max"
+    ],
+    "scale": [
+     "qwen4-max"
+    ],
+    "eqbench": [
+     "qwen4-max"
+    ],
+    "openrouter": "qwen/qwen4-max"
+   }
+  },
+  {
+   "id": "claude-fable-5.2",
+   "name": "Claude Fable 5.2",
+   "maker": "Anthropic",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "claude-fable-5.2",
+    "claude-fable-5-2"
+   ],
+   "aliases": {
+    "aa": [
+     "claude-fable-5-2"
+    ],
+    "arena": [
+     "claude-fable-5.2",
+     "claude-fable-5.2-max",
+     "claude-fable-5.2-high",
+     "claude-fable-5.2-xhigh",
+     "claude-fable-5.2-medium"
+    ],
+    "vals": [
+     "anthropic/claude-fable-5-2",
+     "anthropic/claude-fable-5.2"
+    ],
+    "scale": [
+     "claude-fable-5.2"
+    ],
+    "eqbench": [
+     "claude-fable-5.2"
+    ],
+    "openrouter": "anthropic/claude-fable-5.2"
+   }
+  },
+  {
+   "id": "claude-opus-5.6",
+   "name": "Claude Opus 5.6",
+   "maker": "Anthropic",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "claude-opus-5.6",
+    "claude-opus-5-6"
+   ],
+   "aliases": {
+    "aa": [
+     "claude-opus-5-6"
+    ],
+    "arena": [
+     "claude-opus-5.6",
+     "claude-opus-5.6-max",
+     "claude-opus-5.6-high",
+     "claude-opus-5.6-xhigh",
+     "claude-opus-5.6-medium"
+    ],
+    "vals": [
+     "anthropic/claude-opus-5-6",
+     "anthropic/claude-opus-5.6"
+    ],
+    "scale": [
+     "claude-opus-5.6"
+    ],
+    "eqbench": [
+     "claude-opus-5.6"
+    ],
+    "openrouter": "anthropic/claude-opus-5.6"
+   }
+  },
+  {
+   "id": "claude-sonnet-5.6",
+   "name": "Claude Sonnet 5.6",
+   "maker": "Anthropic",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "claude-sonnet-5.6",
+    "claude-sonnet-5-6"
+   ],
+   "aliases": {
+    "aa": [
+     "claude-sonnet-5-6"
+    ],
+    "arena": [
+     "claude-sonnet-5.6",
+     "claude-sonnet-5.6-max",
+     "claude-sonnet-5.6-high",
+     "claude-sonnet-5.6-xhigh",
+     "claude-sonnet-5.6-medium"
+    ],
+    "vals": [
+     "anthropic/claude-sonnet-5-6",
+     "anthropic/claude-sonnet-5.6"
+    ],
+    "scale": [
+     "claude-sonnet-5.6"
+    ],
+    "eqbench": [
+     "claude-sonnet-5.6"
+    ],
+    "openrouter": "anthropic/claude-sonnet-5.6"
+   }
+  },
+  {
+   "id": "gemini-4-carbon",
+   "name": "Gemini 4 Carbon",
+   "maker": "Google",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "gemini-4-carbon"
+   ],
+   "aliases": {
+    "aa": [
+     "gemini-4-carbon"
+    ],
+    "arena": [
+     "gemini-4-carbon",
+     "gemini-4-carbon-max",
+     "gemini-4-carbon-high",
+     "gemini-4-carbon-xhigh",
+     "gemini-4-carbon-medium"
+    ],
+    "vals": [
+     "google/gemini-4-carbon"
+    ],
+    "scale": [
+     "gemini-4-carbon"
+    ],
+    "eqbench": [
+     "gemini-4-carbon"
+    ],
+    "openrouter": "google/gemini-4-carbon"
+   }
+  },
+  {
+   "id": "gemini-4-hydrogen",
+   "name": "Gemini 4 Hydrogen",
+   "maker": "Google",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "gemini-4-hydrogen"
+   ],
+   "aliases": {
+    "aa": [
+     "gemini-4-hydrogen"
+    ],
+    "arena": [
+     "gemini-4-hydrogen",
+     "gemini-4-hydrogen-max",
+     "gemini-4-hydrogen-high",
+     "gemini-4-hydrogen-xhigh",
+     "gemini-4-hydrogen-medium"
+    ],
+    "vals": [
+     "google/gemini-4-hydrogen"
+    ],
+    "scale": [
+     "gemini-4-hydrogen"
+    ],
+    "eqbench": [
+     "gemini-4-hydrogen"
+    ],
+    "openrouter": "google/gemini-4-hydrogen"
+   }
+  },
+  {
+   "id": "gemini-4-neon",
+   "name": "Gemini 4 Neon",
+   "maker": "Google",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "gemini-4-neon"
+   ],
+   "aliases": {
+    "aa": [
+     "gemini-4-neon"
+    ],
+    "arena": [
+     "gemini-4-neon",
+     "gemini-4-neon-max",
+     "gemini-4-neon-high",
+     "gemini-4-neon-xhigh",
+     "gemini-4-neon-medium"
+    ],
+    "vals": [
+     "google/gemini-4-neon"
+    ],
+    "scale": [
+     "gemini-4-neon"
+    ],
+    "eqbench": [
+     "gemini-4-neon"
+    ],
+    "openrouter": "google/gemini-4-neon"
+   }
+  },
+  {
+   "id": "gemini-helium",
+   "name": "Gemini Helium",
+   "maker": "Google",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "gemini-helium"
+   ],
+   "aliases": {
+    "aa": [
+     "gemini-helium"
+    ],
+    "arena": [
+     "gemini-helium",
+     "gemini-helium-max",
+     "gemini-helium-high",
+     "gemini-helium-xhigh",
+     "gemini-helium-medium"
+    ],
+    "vals": [
+     "google/gemini-helium"
+    ],
+    "scale": [
+     "gemini-helium"
+    ],
+    "eqbench": [
+     "gemini-helium"
+    ],
+    "openrouter": "google/gemini-helium"
+   }
+  },
+  {
+   "id": "muse-ember-1.1",
+   "name": "Muse Ember 1.1",
+   "maker": "Meta",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "muse-ember-1.1"
+   ],
+   "aliases": {
+    "aa": [
+     "muse-ember-1-1"
+    ],
+    "arena": [
+     "muse-ember-1.1",
+     "muse-ember-1.1-max",
+     "muse-ember-1.1-high",
+     "muse-ember-1.1-xhigh",
+     "muse-ember-1.1-medium"
+    ],
+    "vals": [
+     "meta/muse-ember-1.1"
+    ],
+    "scale": [
+     "muse-ember-1.1"
+    ],
+    "eqbench": [
+     "muse-ember-1.1"
+    ],
+    "openrouter": "meta/muse-ember-1.1"
+   }
+  },
+  {
+   "id": "muse-glimmer-1.5",
+   "name": "Muse Glimmer 1.5",
+   "maker": "Meta",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "muse-glimmer-1.5"
+   ],
+   "aliases": {
+    "aa": [
+     "muse-glimmer-1-5"
+    ],
+    "arena": [
+     "muse-glimmer-1.5",
+     "muse-glimmer-1.5-max",
+     "muse-glimmer-1.5-high",
+     "muse-glimmer-1.5-xhigh",
+     "muse-glimmer-1.5-medium"
+    ],
+    "vals": [
+     "meta/muse-glimmer-1.5"
+    ],
+    "scale": [
+     "muse-glimmer-1.5"
+    ],
+    "eqbench": [
+     "muse-glimmer-1.5"
+    ],
+    "openrouter": "meta/muse-glimmer-1.5"
+   }
+  },
+  {
+   "id": "minimax-m4",
+   "name": "MiniMax M4",
+   "maker": "MiniMax",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "minimax-m4"
+   ],
+   "aliases": {
+    "aa": [
+     "minimax-m4"
+    ],
+    "arena": [
+     "minimax-m4",
+     "minimax-m4-max",
+     "minimax-m4-high",
+     "minimax-m4-xhigh",
+     "minimax-m4-medium"
+    ],
+    "vals": [
+     "minimax/minimax-m4"
+    ],
+    "scale": [
+     "minimax-m4"
+    ],
+    "eqbench": [
+     "minimax-m4"
+    ],
+    "openrouter": "minimax/minimax-m4"
+   }
+  },
+  {
+   "id": "mistral-5-flash",
+   "name": "Mistral 5 Flash",
+   "maker": "Mistral",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "mistral-5-flash"
+   ],
+   "aliases": {
+    "aa": [
+     "mistral-5-0-flash"
+    ],
+    "arena": [
+     "mistral-5-flash",
+     "mistral-5-flash-max",
+     "mistral-5-flash-high",
+     "mistral-5-flash-xhigh",
+     "mistral-5-flash-medium"
+    ],
+    "vals": [
+     "mistralai/mistral-5-flash"
+    ],
+    "scale": [
+     "mistral-5-flash"
+    ],
+    "eqbench": [
+     "mistral-5-flash"
+    ],
+    "openrouter": "mistralai/mistral-5-flash"
+   }
+  },
+  {
+   "id": "mistral-5-nano",
+   "name": "Mistral 5 Nano",
+   "maker": "Mistral",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "mistral-5-nano"
+   ],
+   "aliases": {
+    "aa": [
+     "mistral-5-0-nano"
+    ],
+    "arena": [
+     "mistral-5-nano",
+     "mistral-5-nano-max",
+     "mistral-5-nano-high",
+     "mistral-5-nano-xhigh",
+     "mistral-5-nano-medium"
+    ],
+    "vals": [
+     "mistralai/mistral-5-nano"
+    ],
+    "scale": [
+     "mistral-5-nano"
+    ],
+    "eqbench": [
+     "mistral-5-nano"
+    ],
+    "openrouter": "mistralai/mistral-5-nano"
+   }
+  },
+  {
+   "id": "kimi-k3.1-pro",
+   "name": "Kimi K3.1 Pro",
+   "maker": "Moonshot",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "kimi-k3.1-pro"
+   ],
+   "aliases": {
+    "aa": [
+     "kimi-k3-1-pro"
+    ],
+    "arena": [
+     "kimi-k3.1-pro",
+     "kimi-k3.1-pro-max",
+     "kimi-k3.1-pro-high",
+     "kimi-k3.1-pro-xhigh",
+     "kimi-k3.1-pro-medium"
+    ],
+    "vals": [
+     "moonshotai/kimi-k3.1-pro"
+    ],
+    "scale": [
+     "kimi-k3.1-pro"
+    ],
+    "eqbench": [
+     "kimi-k3.1-pro"
+    ],
+    "openrouter": "moonshotai/kimi-k3.1-pro"
+   }
+  },
+  {
+   "id": "nemotron-3.5-super-vl",
+   "name": "Nemotron 3.5 Super VL",
+   "maker": "NVIDIA",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "nemotron-3.5-super-vl"
+   ],
+   "aliases": {
+    "aa": [
+     "nemotron-3-5-super-vl"
+    ],
+    "arena": [
+     "nemotron-3.5-super-vl",
+     "nemotron-3.5-super-vl-max",
+     "nemotron-3.5-super-vl-high",
+     "nemotron-3.5-super-vl-xhigh",
+     "nemotron-3.5-super-vl-medium"
+    ],
+    "vals": [
+     "nvidia/nemotron-3.5-super-vl"
+    ],
+    "scale": [
+     "nemotron-3.5-super-vl"
+    ],
+    "eqbench": [
+     "nemotron-3.5-super-vl"
+    ],
+    "openrouter": "nvidia/nemotron-3.5-super-vl"
+   }
+  },
+  {
+   "id": "gpt-6.1-terra",
+   "name": "GPT-6.1 Terra",
+   "maker": "OpenAI",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "gpt-6.1-terra"
+   ],
+   "aliases": {
+    "aa": [
+     "gpt-6-1-terra"
+    ],
+    "arena": [
+     "gpt-6.1-terra",
+     "gpt-6.1-terra-max",
+     "gpt-6.1-terra-high",
+     "gpt-6.1-terra-xhigh",
+     "gpt-6.1-terra-medium"
+    ],
+    "vals": [
+     "openai/gpt-6.1-terra"
+    ],
+    "scale": [
+     "gpt-6.1-terra"
+    ],
+    "eqbench": [
+     "gpt-6.1-terra"
+    ],
+    "openrouter": "openai/gpt-6.1-terra"
+   }
+  },
+  {
+   "id": "gpt-6.2-sol",
+   "name": "GPT-6.2 Sol",
+   "maker": "OpenAI",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "gpt-6.2-sol"
+   ],
+   "aliases": {
+    "aa": [
+     "gpt-6-2-sol"
+    ],
+    "arena": [
+     "gpt-6.2-sol",
+     "gpt-6.2-sol-max",
+     "gpt-6.2-sol-high",
+     "gpt-6.2-sol-xhigh",
+     "gpt-6.2-sol-medium"
+    ],
+    "vals": [
+     "openai/gpt-6.2-sol"
+    ],
+    "scale": [
+     "gpt-6.2-sol"
+    ],
+    "eqbench": [
+     "gpt-6.2-sol"
+    ],
+    "openrouter": "openai/gpt-6.2-sol"
+   }
+  },
+  {
+   "id": "gpt-6.3-astra",
+   "name": "GPT-6.3 Astra",
+   "maker": "OpenAI",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "gpt-6.3-astra"
+   ],
+   "aliases": {
+    "aa": [
+     "gpt-6-3-astra"
+    ],
+    "arena": [
+     "gpt-6.3-astra",
+     "gpt-6.3-astra-max",
+     "gpt-6.3-astra-high",
+     "gpt-6.3-astra-xhigh",
+     "gpt-6.3-astra-medium"
+    ],
+    "vals": [
+     "openai/gpt-6.3-astra"
+    ],
+    "scale": [
+     "gpt-6.3-astra"
+    ],
+    "eqbench": [
+     "gpt-6.3-astra"
+    ],
+    "openrouter": "openai/gpt-6.3-astra"
+   }
+  },
+  {
+   "id": "subq-savant-1.5",
+   "name": "SubQ Savant 1.5",
+   "maker": "Subquadratic",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "subq-savant-1.5"
+   ],
+   "aliases": {
+    "aa": [
+     "subq-savant-1-5"
+    ],
+    "arena": [
+     "subq-savant-1.5",
+     "subq-savant-1.5-max",
+     "subq-savant-1.5-high",
+     "subq-savant-1.5-xhigh",
+     "subq-savant-1.5-medium"
+    ],
+    "vals": [
+     "subquadratic/subq-savant-1.5"
+    ],
+    "scale": [
+     "subq-savant-1.5"
+    ],
+    "eqbench": [
+     "subq-savant-1.5"
+    ],
+    "openrouter": "subquadratic/subq-savant-1.5"
+   }
+  },
+  {
+   "id": "glm-5.4",
+   "name": "GLM 5.4",
+   "maker": "Z.ai",
+   "image": false,
+   "local": false,
+   "reads": true,
+   "match": [
+    "glm-5.4"
+   ],
+   "aliases": {
+    "aa": [
+     "glm-5-4"
+    ],
+    "arena": [
+     "glm-5.4",
+     "glm-5.4-max",
+     "glm-5.4-high",
+     "glm-5.4-xhigh",
+     "glm-5.4-medium"
+    ],
+    "vals": [
+     "z-ai/glm-5.4"
+    ],
+    "scale": [
+     "glm-5.4"
+    ],
+    "eqbench": [
+     "glm-5.4"
+    ],
+    "openrouter": "z-ai/glm-5.4"
+   }
   }
  ]
 }

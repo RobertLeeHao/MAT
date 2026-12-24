@@ -4,7 +4,7 @@ Each source returns plain records keyed by the source's own model names.
 Matching those names to MAT's models happens in fetch.py, from registry.json.
 Nothing here guesses a number: a field a page does not carry stays None.
 """
-import html, io, json, re
+import html, io, json, math, re
 import requests
 
 UA = {"User-Agent": "MAT-rankings/2.0 (+https://github.com/RobertLeeHao/MAT)"}
@@ -96,7 +96,7 @@ def astro_islands(page):
 
 
 def num(v):
-    return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) else None
 
 
 # ───────────────────────── Artificial Analysis ─────────────────────────
@@ -112,6 +112,14 @@ AA_FIELDS = {
     "terminalBench40": "terminalBench40", "terminalBench21": "terminalBench21", "tauBanking": "tauBanking",
 }
 EFFORTS = ["non-reasoning", "reasoning", "xhigh", "max", "high", "medium", "low", "minimal"]
+AA_TIMINGS = {"tps": "outputSpeed", "ttft": "timeToFirstToken", "ttfat": "timeToFirstAnswerToken"}
+AA_SCORES = {
+    "gdpval": "gdpval-aa-normalized", "omniscienceAccuracy": "omniscience-accuracy",
+    "hle": "humanitys-last-exam", "ifbench": "ifbench", "mmmuPro": "mmmu-pro",
+    "lcr": "artificial-analysis-long-context-reasoning", "terminalBench40": "terminalbench-4-0",
+    "terminalBench21": "terminalbench-2-1", "tauBanking": "tau3-banking",
+}
+AA_REQUIRED = ("ii", "tps", "pin", "pout", "gdpval", "omniscience", "hle", "ifbench", "mmmuPro", "lcr", "terminalBench40")
 
 
 def aa_effort(name):
@@ -127,25 +135,44 @@ def aa_effort(name):
     return first if first in EFFORTS else "default"
 
 
-def fetch_aa():
-    page = get("https://artificialanalysis.ai/leaderboards/models").text
-    text = rsc_text(page)
+def parse_aa(page):
+    """Handle both per-variant slugs and the newer release + suffix format."""
     rows, richness = {}, {}
-    for o in objects_with(text, "intelligenceIndex"):
-        # model rows carry a slug and a maker; a model with no speed measured yet simply lacks those keys
-        if "slug" not in o or "modelCreatorName" not in o:
+    for o in objects_with(rsc_text(page), "intelligenceIndex"):
+        slug = o.get("slug") or (o.get("release") or {}).get("slug")
+        if not slug or not o.get("modelCreatorName"):
             continue
-        rich = sum(1 for v in AA_FIELDS.values() if num(o.get(v)) is not None)
-        if rich <= richness.get(o["slug"], -1):
-            continue   # the same model appears in several places on the page: keep the fullest copy
-        richness[o["slug"]] = rich
+        name = o.get("name")
+        effort = aa_effort(f'({o["suffix"]})' if o.get("suffix") else name)
+        # One release can appear at several efforts. Repeated page components
+        # at the same effort still represent a single measurement.
+        key = (slug, effort)
         r = {k: (o.get(v) if k == "iiEstimated" else num(o.get(v))) for k, v in AA_FIELDS.items()}
-        r.update(slug=o["slug"], name=o.get("name"), effort=aa_effort(o.get("name")),
-                 deprecated=bool(o.get("deprecated")), maker=o.get("modelCreatorName"))
-        rows[o["slug"]] = r
+        for fields, data in ((AA_TIMINGS, o), (AA_SCORES, o.get("scores") or {})):
+            for k, v in fields.items():
+                if r[k] is None:
+                    r[k] = num(data.get(v))
+        # AA's intelligenceIndexTimePerTask is a different workload from e2e.
+        if r["tps"] is not None and r["tps"] <= 0:
+            r["tps"] = None
+        rich = sum(v is not None for v in r.values())
+        if rich <= richness.get(key, -1):
+            continue
+        richness[key] = rich
+        r.update(slug=slug, name=name, effort=effort, deprecated=bool(o.get("deprecated")), maker=o["modelCreatorName"])
+        rows[key] = r
+    return list(rows.values())
+
+
+def fetch_aa():
+    url = "https://artificialanalysis.ai/leaderboards/models"
+    rows = parse_aa(get(url).text)
     if len(rows) < 100:
-        raise ValueError(f"only {len(rows)} models parsed from the AA leaderboard")
-    return dict(url="https://artificialanalysis.ai/leaderboards/models", rows=list(rows.values()))
+        raise ValueError(f"only {len(rows)} model variants parsed from the AA leaderboard")
+    missing = [k for k in AA_REQUIRED if not any(r[k] is not None for r in rows)]
+    if missing:
+        raise ValueError(f"AA leaderboard empty columns: {', '.join(missing)}")
+    return dict(url=url, rows=rows)
 
 
 # ───────────────────────── Vals ─────────────────────────

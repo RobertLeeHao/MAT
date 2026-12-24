@@ -31,7 +31,12 @@ else
 fi
 
 TMP="$R/v2/.candidate.json"
-$PY "$P/build.py" --sources "$R/data/$D/sources.json" --out "$TMP"
+if ! $PY "$P/build.py" --sources "$R/data/$D/sources.json" --out "$TMP" 2>"$R/v2/changes/$D.md"; then
+  cat "$R/v2/changes/$D.md" >&2
+  rm -f "$TMP"
+  echo "published=false" >> "${GITHUB_OUTPUT:-/dev/null}"
+  exit 1
+fi
 
 OLD=""; [ -f "$R/v2/latest.json" ] && OLD="--old $R/v2/latest.json"
 OSRC=""; [ -n "$PREV_SRC" ] && OSRC="--old-sources $PREV_SRC"
@@ -51,4 +56,5 @@ else
   rm -f "$TMP"
   echo "published=false" >> "${GITHUB_OUTPUT:-/dev/null}"
   echo "⛔ checks failed; see rankings/v2/changes/$D.md"
+  exit 1
 fi
